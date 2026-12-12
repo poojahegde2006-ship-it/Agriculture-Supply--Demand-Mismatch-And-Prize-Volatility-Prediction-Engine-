@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriRoute AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌱 AgriRoute AI</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#markets">Markets</a>
+        <a href="#transport">Transport</a>
+        <a href="#routes">Routes</a>
+        <a href="#protection">Crop Protection</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">SMART AGRICULTURE • SMART LOGISTICS</p>
+        <h1>Better Farming.<br>Smarter Transportation.</h1>
+
+        <p>
+            Predict crop prices, discover profitable markets,
+            find transportation and protect your crops.
+        </p>
+
+        <a href="#dashboard" class="main-button">
+            Explore Dashboard
+        </a>
+    </div>
+</section>
+
+<section class="section" id="dashboard">
+    <h2>Smart Dashboard</h2>
+    <p class="subtitle">Your agricultural journey at one place</p>
+
+    <div class="cards">
+        <div class="card">
+            <span>🌾</span>
+            <h3>Crop Prediction</h3>
+            <p>Forecast agricultural prices.</p>
+            <a href="#markets">Explore →</a>
+        </div>
+
+        <div class="card">
+            <span>🚚</span>
+            <h3>Transport</h3>
+            <p>Find dealers and transport prices.</p>
+            <a href="#transport">Explore →</a>
+        </div>
+
+        <div class="card">
+            <span>🗺️</span>
+            <h3>Smart Routes</h3>
+            <p>Compare travel routes.</p>
+            <a href="#routes">Explore →</a>
+        </div>
+
+        <div class="card">
+            <span>🌦️</span>
+            <h3>Weather</h3>
+            <p>Monitor weather conditions.</p>
+            <a href="#protection">Explore →</a>
+        </div>
+    </div>
+</section>
+
+<section class="section light" id="markets">
+    <h2>Crop Price Prediction</h2>
+    <p class="subtitle">Select your crop and market</p>
+
+    <div class="form-card">
+        <label>Select Crop</label>
+        <select id="crop">
+            <option value="Tomato">Tomato</option>
+            <option value="Onion">Onion</option>
+        </select>
+
+        <label>Select Market</label>
+        <select id="market">
+            <option value="Hubballi">Hubballi</option>
+            <option value="Belagavi">Belagavi</option>
+            <option value="Bengaluru">Bengaluru</option>
+        </select>
+
+        <button onclick="getCropInfo()">Check Crop</button>
+
+        <div id="cropResult" class="result"></div>
+    </div>
+</section>
+
+<section class="section" id="transport">
+    <h2>Transport Dealer Finder</h2>
+    <p class="subtitle">Find suitable transportation for your crops</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Small Truck</h3>
+            <p>Capacity: 2 tonnes</p>
+            <h3>₹25 / km</h3>
+        </div>
+
+        <div class="card">
+            <h3>Medium Truck</h3>
+            <p>Capacity: 5 tonnes</p>
+            <h3>₹35 / km</h3>
+        </div>
+
+        <div class="card">
+            <h3>Large Truck</h3>
+            <p>Capacity: 10 tonnes</p>
+            <h3>₹50 / km</h3>
+        </div>
+    </div>
+    <p class="note">Illustrative prices for demonstration.</p>
+</section>
+
+<section class="section light" id="facilities">
+    <h2>Driver Facilities</h2>
+    <p class="subtitle">Parking, food and sleeping facilities</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🅿️ Truck Parking</h3>
+            <p>Find available parking spaces.</p>
+        </div>
+
+        <div class="card">
+            <h3>🍽️ Food Centres</h3>
+            <p>Find nearby food facilities.</p>
+        </div>
+
+        <div class="card">
+            <h3>🛏️ Accommodation</h3>
+            <p>Find driver resting facilities.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="fuel">
+    <h2>Fuel and Repair Centres</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>⛽ Fuel Stations</h3>
+            <p>Find petrol and diesel stations.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔧 Repair Centres</h3>
+            <p>Find nearby vehicle garages.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section light" id="routes">
+    <h2>Smart Route Planner</h2>
+    <p class="subtitle">Enter your starting point and destination</p>
+
+    <div class="form-card">
+        <label>Starting Location</label>
+        <input type="text" id="start" placeholder="Enter starting location">
+
+        <label>Destination</label>
+        <input type="text" id="destination" placeholder="Enter destination">
+
+        <button onclick="planRoute()">Find Routes</button>
+
+        <div id="routeResult" class="result"></div>
+    </div>
+</section>
+
+<section class="section" id="protection">
+    <h2>Weather and Crop Protection</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🌧️ Weather Forecast</h3>
+            <p>Monitor rainfall and storm warnings.</p>
+        </div>
+
+        <div class="card">
+            <h3>🏭 Cold Storage</h3>
+            <p>Locate crop storage facilities.</p>
+        </div>
+
+        <div class="card">
+            <h3>🥬 Crop Health</h3>
+            <p>Estimate crop spoilage risks.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section light" id="recommendation">
+    <h2>Smart Market Recommendation</h2>
+    <p>Compare transportation expenses and selling prices
+       to estimate your net revenue.</p>
+
+    <button onclick="showRecommendation()">
+        Get Recommendation
+    </button>
+
+    <div id="recommendationResult" class="result"></div>
+</section>
+
+<footer>
+    <h2>🌱 AgriRoute AI</h2>
+    <p>Smart Agriculture • Smart Logistics • Better Future</p>
+    <p>HackIgnite Project</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
